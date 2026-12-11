@@ -9,6 +9,8 @@ Work from the user's research question, notes, files or seed list. Keep private 
 
 ## Choose the workflow
 
+- **Install prerequisites or configure OpenAlex or Zotero.** Follow [Local setup](references/setup.md). Check bundled tools before installing anything. Use the local hidden prompt for keys on supported systems. Never ask for keys in chat.
+
 - **From a topic to a literature review.** Open [Guided literature review](references/guided-review.md). Make a proposal from the user’s text and confirm it before searching. Then report and confirm acquisition, reading, the synthesis outline, and the final draft. Use `scripts/workflow.py` for approvals, scope revisions and reopening. A standalone request for search, note-taking or manual acquisition uses the corresponding workflow below.
 
 - **Discover, acquire, or continue a search.** Follow the search workflow below. Archive screened records and prepare a manual queue where needed.

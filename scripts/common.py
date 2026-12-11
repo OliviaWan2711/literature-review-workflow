@@ -87,6 +87,10 @@ def lock(path):
 
 def credential(name):
     value = os.environ.get(name, "").strip()
+    if not value and name == "OPENALEX_API_KEY":
+        saved = HOME / "openalex.key"
+        if saved.exists() or saved.is_symlink():
+            return credential_file(saved)
     if not value and os.uname().sysname == "Darwin":
         try:
             proc = subprocess.run(
