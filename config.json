@@ -1,0 +1,29 @@
+{
+  "mode": "deep",
+  "output_language": "auto",
+  "modes": {
+    "quick": {"max_new": 25, "max_level": 2, "page_size": 35},
+    "deep": {"max_new": 80, "max_level": 4, "page_size": 50},
+    "exhaustive": {"max_new": 80, "max_level": 4, "page_size": 75}
+  },
+  "openalex": {"free_fraction": 0.95, "cached_pdf": false, "pdf_daily_share": 0.50},
+  "screening": {"weights": {"relevance": 35, "theory": 20, "design": 15, "credibility": 15, "gap": 15}, "candidate_reference_per_topic": [100, 200]},
+  "stopping": {"rounds": 2, "topic_new_below": 3, "source_yield_below": 0.05},
+  "cache_days": 14,
+  "pdf_max_mib": 60,
+  "pdf_dns_relay_hosts": ["www.cambridge.org"],
+  "pdf_max_requests_per_work": 5,
+  "reading": {
+    "default_depth": "deep",
+    "deep_output": "outline",
+    "after_discovery": "off",
+    "batch_deep": 8,
+    "batch_focused": 15,
+    "batch_turn_limit": 4,
+    "max_pages_per_extract": 6,
+    "max_chars_per_extract": 48000,
+    "min_text_chars": 90,
+    "max_quote_words": 25,
+    "general_library": null
+  }
+}

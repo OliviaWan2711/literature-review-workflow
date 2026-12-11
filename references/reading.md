@@ -1,0 +1,69 @@
+# Academic reading
+
+Use the current agent to interpret the source. `scripts/read.py` handles local data, extraction, evidence checking, checkpointing and publishing. It calls no external model, discovery provider or paid service. Read the relevant chapters or pages before writing assertions. Write in the user’s working language. Let reading depth and the requested deliverable determine the level of detail. Keep original terms, symbols, and English excerpts separate.
+
+## Choose the source, mode and depth
+
+- Prefer a complete, lawfully held Zotero PDF. Alternatively use the user's actual local PDF. Verify the title, authors, version, contents and completeness, paying special attention to a working paper vs. the published article, stand-alone chapter vs. preview, or optical scan. Record edition differences as relevant. Never upload sources or private context to an outside extraction service. On access failure preserve the gap and consult the existing acquisition workflow.
+- **General** is independent of the project. Store reusable notes by work identity, exact source fingerprint and depth. A completed, sufficiently deep general note can be reused across projects. If a later request needs a wider scope or revised content, add checkpoints and explicitly revise, or register the changed PDF as a new edition.
+- **Research** reads the research context first. Identify puzzle, theory, hypotheses, rival mechanisms, design, data and coding, stage, prior scholarship and open questions. Prefer the project's actual context or an explicitly supplied revision. Using a changed context creates a new task identity and preserves earlier notes. Reuse the general note and checked chapters for orientation. Reopen primary pages for central project evidence, especially controversial claims, surprising nulls and transferable methods.
+- **Screening** uses actual abstract, intro, conclusion or selected cells to decide priority. **Focused** reviews the sections furnishing project-relevant theory, design and evidence. **Deep** reads the complete article or specified complete chapters. For a book, build a contents-to-sections map first, then save chapter scope and unresolved sections. Configure priority using the included Core/Relevant tiers and research leverage. Separate reading depth from actual evidence status.
+
+## Deep Reading deliverable
+
+A single-work analysis defaults to Deep and a **full nested-bullet map**. A complete PDF review is an evidence status. The analytical map is a separate deliverable. A short completed note remains useful as a brief. When the user asks for the full analysis, revise the existing task and publish an outline, using the prior note and checkpoints as inputs.
+
+- Open with a short navigation or executive summary. Then write a substantive hierarchy in Markdown with section headings and indented bullets. Trace the author's whole argument or the complete requested chapters. Make the main nodes useful at a glance and put methods, figures, examples and qualifications beneath them. Preserve independent project implications as the final branch.
+- For each central theory or mechanism, explain background dispute → actor/incentive → intervening step → predicted observable outcome → boundary condition and plausible rivals. Include the author's intellectual debts and distinguish secondary citations from primary findings.
+- Give every main prediction its own branch or linked result node. State the predictor, outcome, unit, operationalization, sample, model or inference, comparison/counterfactual, effect direction and magnitude where reported, uncertainty, and verdict. Distinguish partial support, nulls and untested links. Keep descriptives, main tests, robustness checks, auxiliary cases, mediation and downstream outcomes separate.
+- On a quantitative paper, reconstruct the analytic data flow from raw sources to modeled sample, with definitions, exclusions, denominators, transformations, controls, fixed effects and uncertainty. Explain how each table or figure matters. Use original table/figure labels and printed or PDF pages. Where useful and available, inspect the public appendix for validation counts, alternative specifications and limitations. Identify which details actually come from the appendix. For qualitative, historical or formal work, adapt the hierarchy to case logic, source tests, process evidence or model assumptions and deductions.
+- End with author contribution, independent critique, gaps, and for Research mode, concrete transfer choices for the current project. Provide evidence IDs on citation-worthy findings and page locators for major branches. Omit boilerplate nodes when the underlying paper has no corresponding test. Explicitly state material omitted from the reading scope.
+- Default `reading.default_depth` is `deep` for individual registration, and `reading.deep_output` is `outline`. Use `--depth focused`, `--depth screening`, or `finish --format standard` when the user requests a concise/targeted note. Batch and post-discovery policies remain separate. The script checks for parent and indented child bullets and records the format. Scholarly coverage and accuracy need a source check.
+
+## Analyst checklist
+
+### General academic note
+
+1. **Basic information and 3-minute summary.** Bibliography, edition, field, work type, cases, source availability and PDF coverage. Summarize puzzle, mechanism, design, main results and strongest caveat.
+2. **Puzzle and question.** Why it matters, prior controversy or empirical anomaly, and precisely where the existing literature falls short.
+3. **Theory.** Locate the lineage and competing arguments. Reconstruct premise → actors and incentives → mechanism → boundary conditions → hypotheses and observable implications. Explain each inferential step. A compact mechanism diagram or comparison table is useful when warranted.
+4. **Design and methods.** For quantitative work record sample, dates, unit, data provenance, outcome, exposure and controls, variable construction, estimand and model or equation, identification assumptions, robustness and how evidence bears on theory. Distinguish main and auxiliary designs. For qualitative, historical, institutional or formal work describe case selection, evidence and inference, key actors, sequencing or model assumptions and equilibrium logic as appropriate.
+5. **Results.** Tie estimates, units, uncertainty, subgroup and robustness claims to exact tables, figures and pages. Distinguish practical magnitude, statistical uncertainty, association and causal estimation. Track untested predictions and nulls.
+6. **Contribution and limits.** Distinguish authors' statements from the reader's conclusions. Assess theory, data, measurement, identification, external validity, rival explanations and feasible extension. Add a few precise primary anchors with significance and location.
+
+### Research-oriented note
+
+1. **Relevance mapping.** Place the work in the project's review, theory or empirical modules. Identify which hypothesis, relationship or design decision it informs and whether it supplies a baseline, challenge, boundary condition or method.
+2. **Theory extraction.** Identify reusable constructs and trace the argument. Map an observable implication and competitor to each mechanism. Record disagreements and transfer conditions.
+3. **Design extraction.** Identify concrete data access, risk set or units, variable definitions, coding validation, sample construction, estimates, mechanisms, heterogeneity, robustness and replication materials. Ask what original problem the method solves, why it works there, fit to current data, needed adaptations, and likely failing assumptions. Prefer actionable alternatives over complexity.
+4. **Citation evidence.** Save short exact excerpts or faithful paraphrases and pinpoint locations using [Evidence and synthesis](synthesis.md).
+5. **Overlap and contribution.** Compare question, theory, cases/data, operationalization, strategy, findings and contribution. Distinguish repetition, inheritance, replication, new context, measurement improvement, and theory or method extension. For a bachelor's thesis, credit a well-posed question, defensible design and clear incremental contribution.
+6. **Implications.** Discuss which claims and hypotheses change, variable or design choices, failure modes, and next checks. Include contradictory evidence and what the study cannot establish.
+
+## Commands and progress
+
+In these examples `reading` stands for `python3 /path/to/skill/scripts/read.py --project /path/to/project`. This is independent of the acquisition CLI `lit.py` and accepts project config overrides. Use `--library` before the subcommand to choose the shared general library. Default is `~/.local/share/social-science-literature-search/reading`. On a restricted filesystem request approval for that precise local write or use an authorized shared folder. Use the same library path across projects for reuse.
+
+```sh
+reading add --candidate c-ID --mode both --depth deep --scope complete
+reading add --item ZOTEROKE --attachment PDFITEMK --mode general --depth focused
+reading add --metadata work.json --pdf lawful-copy.pdf --mode research --context research_context.md --topic T2
+reading add --collection 'Exact collection name' --max-items 8 --mode research --depth auto
+reading status --next 4
+reading status r-JOB
+reading pages r-JOB 1-4
+reading pages r-JOB 7-8 --layout
+reading render r-JOB 8 /tmp/unique-page-8.png
+reading checkpoint r-JOB checkpoint.json
+reading adopt r-RESEARCH r-GENERAL
+reading finish r-JOB outline.md --basis full --evidence passages.json
+reading finish r-JOB detailed-outline.md --basis full --format outline --evidence passages.json --revise
+```
+
+- Choose `--candidate` for an existing discovery record, or `--item` for a Zotero personal-library key. Use `--metadata` for a local PDF outside the catalogue. The JSON needs the title and should supply authors, date, type, DOI/ISBN, venue and other verifiable fields. For a known bibliographic correction from the title page, pass `--verified-metadata` with a JSON patch for the same edition. This changes only the reading record. A local PDF paired with a candidate remains usable while Zotero is offline. If multiple full copies or multiple excerpts are plausible, select the exact matching version explicitly. A sole full copy takes precedence over marked excerpts. Batch collection reading accepts an exact name or key, queues direct members up to the requested number, and ranks entries by existing screening priority. If the collection lacks screening, inspect its topics or rank manually before assigning deep slots.
+- Registration computes a SHA-256 fingerprint and verifies the file. Set `--scope complete` only after checking source completeness. Existing discovery state remains separate under its original files. Use `status` as the resume index and `status JOB` for checkpoint summaries and the original context snapshot. `adopt` transfers previously reviewed page checkpoints for identical PDF bytes; do the new project's analysis independently and recheck key passages. No duplicate analysis is needed for shared preliminary checkpoints.
+- Read extraction output, then checkpoint. The JSON has `section`, `pages` (1-based PDF pages), `summary`, optional `visual_checked` (array of page numbers) and `visual_note`. Extraction is not review. Before checkpointing a degraded or image-only page render it, inspect it, and record what was verified. Render equations, tables, figures and consequential page labels, and check adjacent context. If automatic title and author/DOI matching is inconclusive, render the title page, verify title, authors and edition, and enter `identity_checked:true` in that visual checkpoint. Correct wrong metadata or a wrong source before publishing. Chapter guides can be represented as named checkpoints. Save at meaningful milestones so interruptions do not lose progress.
+- Finish with `--basis full` only for a complete verified source with all pages checkpointed. Use `sections` for scoped source reading. For actual abstract or metadata only, register with `--basis abstract` or `--basis metadata`; options also include `missing` and `extraction` for limitation records. These map to the named evidence states. No citation evidence on these fallback states. PDF loss/change requires re-registering rather than publishing unsupported excerpts. A no-op repeat returns the existing note; `--revise` intentionally creates an immutable revised version.
+- General notes, project notes, per-note evidence JSON and project synthesis use separate paths. Register with `--mode both` to link both jobs to the same project without conflating the outputs. A changed context creates a new project revision. Its research evidence is used by default, together with independently reusable general evidence.
+- `reading sync r-JOB` is optional and writes only after the user asks to sync. It requires a Zotero-bound source and a reviewed note. The Local API creates a clearly marked child note for the exact generated version. Reruns check the marker and prior mapping. User notes, tags, annotations and attachments are left alone. The synced note includes a compact evidence index. The local Markdown and evidence JSON retain the detailed source and context. A lost write response with no matching child note needs manual Zotero reconciliation before any retry.
+- `reading.after_discovery` may be `off`, `screening`, `focused` or `deep`. The agent invokes reading on newly selected items in the same workflow only if enabled; there is no background job. Follow `batch_turn_limit` by default. `batch_deep` and `batch_focused` control explicit collection auto-depth allocation; remaining items are Screening. Reprioritize if highly relevant items lack PDFs. Keep the original acquisition budgets unchanged.
